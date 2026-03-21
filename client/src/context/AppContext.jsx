@@ -13,17 +13,16 @@ export const AppContextProvider = ({children}) => {
     
     const [chats, setChats] = useState([]);
     const [selectedChat, setSelectedChat] = useState(null);
-    const [theme, setTheme] = useState(localStorage.getItem
-        ('theme') || 'light');
+    const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
     
-    const fetchUser = () => {
-        setUser(dummyUserData)
+    const fetchUser = async() => {
+        setUser()
     }
    
 
-    const fetchUsersChats = () => {
+    const fetchUsersChats = async() => {
         setChats(dummyChats);
-        setSelectedChat(dummyChats[0]);
+        setSelectedChat();
     }
 
     useEffect(() => {
@@ -33,6 +32,7 @@ export const AppContextProvider = ({children}) => {
         else{
             document.documentElement.classList.remove('dark');
         }
+        localStorage.setItem('theme',theme)
     },[theme])
 
     useEffect(() => {
@@ -49,9 +49,16 @@ export const AppContextProvider = ({children}) => {
         fetchUser()
     },[])
 
+    const deleteChat = (chatId) => {
+        setChats(chats.filter(chat => chat._id !== chatId));
+        if(selectedChat?._id === chatId){
+            setSelectedChat(chats.length > 1 ? chats.find(c => c._id !== chatId) : null);
+        }
+    }
+
     const value = {
         navigate, user, setUser, fetchUser, chats, setChats,
-        selectedChat, setSelectedChat, theme, setTheme
+        selectedChat, setSelectedChat, theme, setTheme, deleteChat
     }
 
     return (
