@@ -7,14 +7,14 @@ import 'dotenv/config'
 import chatRouter from './routes/ChatRoutes.js';
 import messageRouter from './routes/messageRoutes.js';
 import creditRouter from './routes/creditRoutes.js';
-import { striperWebhooks } from './controllers/webhooks.js';
+import { stripeWebhooks } from './controllers/webhooks.js';
 
 const app = express();
 await connectDB()
 
 //Stripe Webhooks
 app.post('/api/stripe', express.raw({type: 'application/json'}),
-striperWebhooks)
+stripeWebhooks)
 
 
 //Middleware
