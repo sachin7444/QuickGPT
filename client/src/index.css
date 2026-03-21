@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark(&: where(.dark,.dark *));
+
+*{
+    font-family: "Roboto", "sans-serif";
+}
+body{
+    margin:0;
+    padding:0;
+    
+}
+
+@theme{
+    --color-primary: #E6CCFF;
+}
+::-webkit-scrollbar{
+    display: none;
+}
