@@ -3,11 +3,12 @@ import {useAppContext}  from '../context/AppContext'
 import {assets} from '../assets/assets'
 import { useState, useEffect, useRef } from 'react'
 import Message from './message'
+import toast from 'react-hot-toast'
 
 const ChatBox = () => {
   const containerRef = useRef(null)
 
-  const {selectedChat, theme} = useAppContext()
+  const {selectedChat, theme, axios, token} = useAppContext()
   const [messages, setMessages] = useState([])
   const [loading, setLoading] = useState(false) 
 
@@ -17,6 +18,31 @@ const ChatBox = () => {
 
   const onSubmit = async (e) => {
     e.preventDefault()
+    if(!prompt)return ;
+    setLoading(true)
+
+    const url = mode === 'text' ? '/api/message/text' : '/api/message/image'
+
+    try{
+      const userMessage = {role:'user', content: prompt, timestamp: Date.now(),
+        isImage: false}
+      setMessages(prev => [...prev, userMessage])
+      setPrompt('')
+
+      const {data} = await axios.post(url,
+        {chatId: selectedChat._id,prompt, isPublished},
+        {headers: {Authorization: `Bearer ${token}`}}
+      )
+      if(data.success){
+        setMessages(prev => [...prev, data.reply])
+      }else{
+        toast.error(data.message)
+      }
+    }catch(error){
+      toast.error(error.message)
+    }finally{
+      setLoading(false)
+    }
   }
 
   useEffect(() => {
@@ -70,7 +96,7 @@ const ChatBox = () => {
       )}
 
       {/*Prompt Input Box*/ }
-      <form className='bg-primary/20 dark:bg-[#583C79]/30
+      <form onSubmit={onSubmit} className='bg-primary/20 dark:bg-[#583C79]/30
       border border-primary dark:border-[#80609F]/30 rounded-full max-w-2xl
       p-3 pl-4 mx-auto flex gap-4 items-center'>
         <select onChange={(e)=>setMode(e.target.value)} value={mode} className='text-sm pl-3 pr-2 outline-none'>
