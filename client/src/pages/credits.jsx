@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react'
 import {dummyPlans} from '../assets/assets'
-import Loading from './Loading'
+import Loading from './loading'
 import { useAppContext } from '../context/AppContext'
 import toast from 'react-hot-toast'
 
