@@ -1,6 +1,7 @@
 # QuickGPT 🤖
 
 A full-stack AI chat application built with the MERN stack, featuring text generation, AI image generation, and a community gallery.
+<img width="1863" height="1051" alt="demo" src="https://github.com/user-attachments/assets/1d569883-e7be-4ed9-aa7d-39be66d3f16f" />
 
 
 ## 🌟 Features
